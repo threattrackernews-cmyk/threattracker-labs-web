@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ThreatTracker Labs | Autonomous Cyber Defense & AI Security R&D</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" /><script src="https://unpkg.com/globe.gl@2.32.1/dist/globe.gl.min.js"></script>
+</head>
+<body>
+  <div class="scanline-overlay"></div>
+  <header class="hud-nav">
+    <div class="brand"><span class="pulse-dot"></span><span class="brand-name" data-decrypt="THREATTRACKER LABS">THREATTRACKER LABS</span><span class="badge-tag">R&amp;D STUDIO</span></div>
+    <nav class="nav-links"><a href="#globe-stage">THREAT GLOBE</a><a href="#sandbox-deck">SANDBOX</a><a href="#architecture">STACK</a><a href="#founder">FOUNDER</a></nav>
+  </header>
+  <main>
+    <section id="globe-stage" class="hero-stage">
+      <div id="globe-container"></div>
+      <div class="hero-hud-left">
+        <div class="telemetry-chip"><span class="dot-orange"></span><span id="kev-status">SYNCING CISA KEV TELEMETRY...</span></div>
+        <h1 class="hero-title" data-decrypt="AUTONOMOUS DEFENSE AT MACHINE SPEED.">AUTONOMOUS DEFENSE AT MACHINE SPEED.</h1>
+        <p class="hero-sub">Air-gapped binary defense, multi-agent context security, and zero-egress DevSecOps engineered by <strong>ThreatTracker Labs LLC</strong>.</p>
+        <div class="hero-actions"><a href="#sandbox-deck" class="btn-primary">LAUNCH SANDBOX</a><a href="#founder" class="btn-ghost">PRINCIPAL ARCHITECT</a></div>
+        <div class="kpi-strip">
+          <div class="kpi-card"><span class="kpi-val" id="kev-count">--</span><span class="kpi-lbl">CISA KEV TRACKED</span></div>
+          <div class="kpi-card"><span class="kpi-val">91.1%</span><span class="kpi-lbl">TOKEN REDUCTION</span></div>
+          <div class="kpi-card"><span class="kpi-val">&lt; 1.0s</span><span class="kpi-lbl">C2 ISOLATION</span></div>
+        </div>
+      </div>
+      <div class="hero-hud-right glass-panel"><div class="panel-header"><span>LIVE KEV ADVISORY FEED</span><span class="live-pill">ACTIVE</span></div><div id="kev-feed-list" class="kev-feed-list"></div></div>
+    </section>
+    <section id="sandbox-deck" class="section-wrap">
+      <div class="section-head"><span class="eyebrow">INTERACTIVE COMMAND DECK</span><h2>Test-Drive the ThreatTracker Ecosystem</h2></div>
+      <div class="sandbox-tabs">
+        <button class="tab-btn active" data-tab="cipherwatch">01 // CIPHERWATCH</button>
+        <button class="tab-btn" data-tab="aegistrace">02 // AEGISTRACE</button>
+        <button class="tab-btn" data-tab="gala">03 // GALA v2.0</button>
+        <button class="tab-btn" data-tab="recon">04 // CYBER RECON</button>
+        <button class="tab-btn" data-tab="health">05 // SYSTEM &amp; NET RECON</button>
+      </div>
+      <div class="sandbox-body glass-panel">
+        <div id="pane-cipherwatch" class="tab-pane active"><div class="pane-grid"><div><h3>Live Secret &amp; CVE Gatekeeper</h3><p>Paste a Jira diff or CVE ID to test live redaction and P1–P4 triage.</p><textarea id="cw-input" rows="4">AWS_ACCESS_KEY_ID=AKIAIOSFODNN7EXAMPLE
+GITHUB_TOKEN=ghp_9xK2mP8vQ4wL7nR3tY6zB1cV5fH8jD0sA2eW
+Patch OpenSSL CVE-2026-21858 before release.</textarea><button id="cw-scan-btn" class="btn-primary">RUN SECRET &amp; CVE AUDIT</button></div><div class="terminal-out"><div class="term-bar">CIPHERWATCH SENTINEL // AUDIT</div><pre id="cw-output"></pre></div></div></div>
+        <div id="pane-aegistrace" class="tab-pane"><div class="pane-grid"><div><h3>Multi-Agent ATO Simulator</h3><p>Simulate a 4-stage credential stuffing + SIM-swap + wire-drain campaign.</p><button id="at-sim-btn" class="btn-primary">SIMULATE 4-STAGE ATO</button></div><div class="terminal-out"><div class="term-bar">AEGISTRACE CONTEXT GRAPH</div><pre id="at-output">Click "SIMULATE 4-STAGE ATO" to block payout drain 3.67 stages early...</pre></div></div></div>
+        <div id="pane-gala" class="tab-pane"><div class="pane-grid"><div><h3>ThreatTracker GALA v2.0</h3><p>Compiled Cython deterministic binary defense for air-gapped infrastructure.</p><ul class="spec-list"><li><strong>CCE-BGT:</strong> Behavioral process-tree containment</li><li><strong>Beacon-Sieve:</strong> Sub-second covert C2 isolation</li><li><strong>Drift-Guard:</strong> Binary SHA-256 drift enforcement</li></ul></div><div class="terminal-out"><div class="term-bar">GALA v2.0 KERNEL TELEMETRY</div><pre>[OK] CCE-BGT: ACTIVE (0 cloud dependencies)
+[OK] Beacon-Sieve: 142 sockets | Jitter threshold 18ms
+[OK] Drift-Guard: 1,024 critical binaries verified</pre></div></div></div>
+        <div id="pane-recon" class="tab-pane"><div class="pane-grid"><div><h3>ThreatTracker Cyber Recon</h3><p>Automated nightly 20:00 CST intelligence briefings synthesizing CISA KEV and zero-day disclosures.</p><a href="https://youtube.com" target="_blank" rel="noopener" class="btn-primary">OPEN @THREATTRACKERNEWS</a></div><div class="terminal-out"><div class="term-bar">BROADCAST STUDIO PIPELINE</div><pre>[20:00 CST] Daily Cyber Recon Ingestion
+[20:05 CST] Neural Anchor Synthesis
+[20:25 CST] Autonomous AI Supervisor Audit</pre></div></div></div>
+<div id="pane-health" class="tab-pane"><div class="pane-grid"><div><h3>Local System, Network &amp; Hardware Health Check</h3><p>Run a zero-install client-side diagnostic inspecting your CPU cores, RAM tier, GPU renderer, WebCrypto posture, and live edge network latency.</p><button id="health-btn" class="btn-primary">RUN SYSTEM &amp; NETWORK RECON</button></div><div class="terminal-out"><div class="term-bar">ENDPOINT DIAGNOSTIC // CLIENT TELEMETRY</div><pre id="health-output">Click "RUN SYSTEM &amp; NETWORK RECON" to audit your device &amp; network...</pre></div></div></div>
+      </div>
+    </section>
+    <section id="architecture" class="section-wrap">
+      <div class="section-head"><span class="eyebrow">ENTERPRISE DEPLOYMENT</span><h2>Full-Stack Defense From Commit to Air-Gapped Core</h2></div>
+      <div class="arch-grid">
+        <div class="arch-card glass-panel"><span class="step-num">LAYER 01</span><h3>Code &amp; Ticket Gatekeeper</h3><p><strong>CipherWatch</strong> blocks exposed secrets inside Jira, Rovo, and MCP coding agents with zero external egress.</p></div>
+        <div class="arch-card glass-panel"><span class="step-num">LAYER 02</span><h3>Shared Context Intelligence</h3><p><strong>AegisTrace</strong> unifies identity, device, and support signals, cutting LLM token cost by 91.1%.</p></div>
+        <div class="arch-card glass-panel"><span class="step-num">LAYER 03</span><h3>Sovereign Endpoint Containment</h3><p><strong>ThreatTracker GALA v2.0</strong> enforces deterministic C2 beacon blocking on air-gapped Linux and Windows hosts.</p></div>
+      </div>
+    </section>
+    <section id="founder" class="section-wrap">
+      <div class="section-head"><span class="eyebrow">LEADERSHIP &amp; OPERATIONAL PEDIGREE</span><h2>Founder &amp; Principal Security Architect</h2></div>
+      <div class="glass-panel founder-card">
+        <h3>Canaan Bishop <span class="badge-tag">U.S. ARMY IRAQ COMBAT VETERAN</span></h3>
+        <p><strong>Canaan Bishop</strong> is the Founder and Principal Security Architect of <strong>ThreatTracker Labs LLC</strong>, an independent cybersecurity research and engineering studio focused on autonomous defense, air-gapped endpoint protection, and AI-driven DevSecOps.</p>
+        <p>A <strong>United States Army Iraq combat veteran</strong>, Canaan studied <strong>Strategic Security and Protection Management</strong> at <strong>Henley-Putnam University</strong> and is completing his <strong>Bachelor of Science in Homeland Security</strong> at <strong>ECPI University</strong> (Fall 2027), before pursuing his <strong>Master's in Cybersecurity</strong> at <strong>Fairfield University</strong>. Bridging physical security discipline with hands-on <strong>DevSecOps and AI-infused cybersecurity engineering</strong>, he architects <strong>ThreatTracker GALA v2.0</strong>, <strong>AegisTrace</strong>, <strong>CipherWatch</strong>, and <strong>ThreatTracker Cyber Recon</strong>.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="footer-bar"><div><strong>THREATTRACKER LABS LLC</strong> — Autonomous Cybersecurity &amp; AI Systems R&amp;D</div><div class="footer-links"><a href="mailto:support@threat-tracker.org">support@threat-tracker.org</a> • <a href="https://github.com" target="_blank" rel="noopener">GitHub</a> • <a href="https://youtube.com" target="_blank" rel="noopener">YouTube</a></div></footer>
+  <script src="app.js"></script>
+</body>
+</html>
