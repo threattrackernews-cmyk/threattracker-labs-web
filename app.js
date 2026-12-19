@@ -7,18 +7,49 @@
     }[c]));
   }
 
-  // 1. Mobile Navigation Drawer
+  // 1. Mobile Navigation Drawer & Accessible Defensive/Offensive Dropdowns
   const navToggle = document.getElementById('nav-toggle');
   const primaryNav = document.getElementById('primary-nav');
+  const dropdowns = Array.from(document.querySelectorAll('.nav-dropdown'));
+
+  function closeAllDropdowns(exceptEl = null) {
+    dropdowns.forEach((dd) => {
+      if (dd !== exceptEl) {
+        dd.classList.remove('open');
+        const btn = dd.querySelector('.dropdown-trigger');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  dropdowns.forEach((dd) => {
+    const btn = dd.querySelector('.dropdown-trigger');
+    if (!btn) return;
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = !dd.classList.contains('open');
+      closeAllDropdowns(willOpen ? dd : null);
+      dd.classList.toggle('open', willOpen);
+      btn.setAttribute('aria-expanded', String(willOpen));
+    });
+  });
+
+  document.addEventListener('click', () => closeAllDropdowns());
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeAllDropdowns();
+  });
+
   if (navToggle && primaryNav) {
     navToggle.addEventListener('click', () => {
       const open = primaryNav.classList.toggle('open');
       navToggle.setAttribute('aria-expanded', String(open));
+      if (!open) closeAllDropdowns();
     });
     primaryNav.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => {
         primaryNav.classList.remove('open');
         navToggle.setAttribute('aria-expanded', 'false');
+        closeAllDropdowns();
       });
     });
   }
@@ -321,9 +352,11 @@
       startRadarFallback();
     }
   }
-  initGlobe();
+  if (document.getElementById('globe-container')) {
+    initGlobe();
+  }
 
-  // 11. Live CISA KEV Feed (Always executes even if WebGL/CDN fails; 100% XSS-escaped)
+  // 11. Live CISA KEV Feed (Always executes on homepage even if WebGL/CDN fails; 100% XSS-escaped)
   const FALLBACK_KEV = {
     count: 1248,
     source: 'offline-cache',
@@ -334,29 +367,31 @@
     ]
   };
 
-  fetch('/api/kev')
-    .then((r) => {
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      return r.json();
-    })
-    .catch(() => FALLBACK_KEV)
-    .then((data) => {
-      const safeCount = Number(data && data.count) || FALLBACK_KEV.count;
-      const items = Array.isArray(data && data.items) && data.items.length ? data.items : FALLBACK_KEV.items;
-      const isLive = data && data.source === 'cisa-live';
+  if (document.getElementById('kev-feed-list')) {
+    fetch('/api/kev')
+      .then((r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.json();
+      })
+      .catch(() => FALLBACK_KEV)
+      .then((data) => {
+        const safeCount = Number(data && data.count) || FALLBACK_KEV.count;
+        const items = Array.isArray(data && data.items) && data.items.length ? data.items : FALLBACK_KEV.items;
+        const isLive = data && data.source === 'cisa-live';
 
-      const countEl = document.getElementById('kev-count');
-      const statusEl = document.getElementById('kev-status');
-      const pillEl = document.getElementById('kev-source-pill');
-      const listEl = document.getElementById('kev-feed-list');
+        const countEl = document.getElementById('kev-count');
+        const statusEl = document.getElementById('kev-status');
+        const pillEl = document.getElementById('kev-source-pill');
+        const listEl = document.getElementById('kev-feed-list');
 
-      if (countEl) countEl.textContent = safeCount.toLocaleString();
-      if (statusEl) statusEl.textContent = `CISA KEV ${isLive ? 'LIVE' : 'VERIFIED CACHE'} // ${safeCount.toLocaleString()} ACTIVE EXPLOITS`;
-      if (pillEl) pillEl.textContent = isLive ? 'LIVE' : 'CACHED';
-      if (listEl) {
-        listEl.innerHTML = items.map((item) => (
-          `<div class="kev-item"><strong>${escapeHtml(item.cveID)} — ${escapeHtml(item.vendorProject)}</strong><span>${escapeHtml(item.shortDescription)}</span></div>`
-        )).join('');
-      }
-    });
+        if (countEl) countEl.textContent = safeCount.toLocaleString();
+        if (statusEl) statusEl.textContent = `CISA KEV ${isLive ? 'LIVE' : 'VERIFIED CACHE'} // ${safeCount.toLocaleString()} ACTIVE EXPLOITS`;
+        if (pillEl) pillEl.textContent = isLive ? 'LIVE' : 'CACHED';
+        if (listEl) {
+          listEl.innerHTML = items.map((item) => (
+            `<div class="kev-item"><strong>${escapeHtml(item.cveID)} — ${escapeHtml(item.vendorProject)}</strong><span>${escapeHtml(item.shortDescription)}</span></div>`
+          )).join('');
+        }
+      });
+  }
 })();

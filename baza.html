@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ThreatTracker BAZA (בְּזַע) | Scope-Locked Authorized Red-Team Suite</title>
+  <meta name="description" content="Plain-English buyer guide & whitepaper for ThreatTracker BAZA: offline Ed25519 licensing, signed .baza-scope target fencing, tamper-proof Black-Box audit logs, and zero secret backdoors." />
+  <link rel="canonical" href="https://threattrackerlabs.com/baza.html" />
+  <meta property="og:title" content="ThreatTracker BAZA (בְּזַע) — Authorized Scope-Locked Red-Team Suite" />
+  <meta property="og:description" content="Offline Ed25519 licensing, signed property-line scope fences, forensic watermarking, and Defense-First Supremacy with zero secret backdoors." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f97316'/%3E%3Cstop offset='100%25' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%2303060c'/%3E%3Cpath d='M32 8L52 16V31C52 44 43 52 32 56C21 52 12 44 12 31V16L32 8Z' fill='none' stroke='url(%23g)' stroke-width='4'/%3E%3Ccircle cx='32' cy='31' r='7' fill='%23f97316'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient-aurora" aria-hidden="true"></div>
+  <div class="blueprint-grid" aria-hidden="true"></div>
+  <div class="scanline-overlay" aria-hidden="true"></div>
+
+  <header class="hud-nav" role="banner">
+    <a href="index.html" class="brand" aria-label="ThreatTracker Labs Home">
+      <svg class="brand-crest" viewBox="0 0 36 36" width="32" height="32" aria-hidden="true">
+        <defs><linearGradient id="crestGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f97316" /><stop offset="100%" stop-color="#38bdf8" /></linearGradient></defs>
+        <path d="M18 3L31 8.5V17.5C31 25.5 25.3 30.8 18 33.5C10.7 30.8 5 25.5 5 17.5V8.5L18 3Z" fill="rgba(5,9,18,0.85)" stroke="url(#crestGrad)" stroke-width="2" />
+        <circle cx="18" cy="17.5" r="4.2" fill="#f97316" />
+        <circle cx="18" cy="17.5" r="8" fill="none" stroke="#38bdf8" stroke-width="1" stroke-dasharray="3 3" />
+      </svg>
+      <div class="brand-copy">
+        <span class="brand-name">THREATTRACKER LABS</span>
+        <span class="brand-sub"><span class="pulse-dot"></span> SOVEREIGN R&amp;D STUDIO</span>
+      </div>
+    </a>
+    <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu"><span></span><span></span><span></span></button>
+    <nav id="primary-nav" class="nav-links" aria-label="Primary Navigation">
+      <div class="nav-dropdown">
+        <button type="button" class="dropdown-trigger defensive-trigger" aria-expanded="false" aria-haspopup="true">DEFENSIVE TOOLS <span class="dropdown-caret" aria-hidden="true">▾</span></button>
+        <div class="dropdown-menu" role="menu">
+          <a href="https://threat-tracker.org" target="_blank" rel="noopener noreferrer" class="dropdown-item" role="menuitem"><strong>ThreatTracker GALA v2.0 <span class="dd-tag cyan">THREAT-TRACKER.ORG ↗</span></strong><span>Air-gapped Linux DFIR, RAM memory radar &amp; offline AI triage.</span></a>
+          <a href="cipherwatch.html" class="dropdown-item" role="menuitem"><strong>CipherWatch v2.3 <span class="dd-tag cyan">JIRA FORGE</span></strong><span>Zero-egress Jira secret &amp; CVE guard (0 bytes leave Atlassian).</span></a>
+          <a href="aegistrace.html" class="dropdown-item" role="menuitem"><strong>AegisTrace <span class="dd-tag green">91.1% SAVINGS</span></strong><span>Multi-agent AI fraud swarm defense &amp; LLM token-cost reducer.</span></a>
+          <a href="faraday-ids.html" class="dropdown-item" role="menuitem"><strong>Headless Faraday IDS <span class="dd-tag cyan">$49 • NEXT</span></strong><span>One-time Linux intrusion sensor with instant Software Faraday lockdown.</span></a>
+        </div>
+      </div>
+      <div class="nav-dropdown">
+        <button type="button" class="dropdown-trigger offensive-trigger" aria-expanded="false" aria-haspopup="true">OFFENSIVE TOOLS <span class="dropdown-caret" aria-hidden="true">▾</span></button>
+        <div class="dropdown-menu offensive-menu" role="menu">
+          <a href="baza.html" class="dropdown-item" role="menuitem"><strong>ThreatTracker BAZA (בְּזַע) <span class="dd-tag orange">B2B VETTED</span></strong><span>Scope-locked, offline Ed25519 authorized red-team validation suite.</span></a>
+        </div>
+      </div>
+      <a href="whitepapers.html">WHITEPAPERS</a>
+      <a href="index.html#founder">FOUNDER</a>
+      <a href="https://threat-tracker.org" target="_blank" rel="noopener noreferrer" class="nav-cta">DEPLOY GALA ↗</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="product-hero">
+      <div class="product-eyebrow-row">
+        <span class="cat-pill offensive">OFFENSIVE VALIDATION • B2B VETTED ONLY</span>
+        <span class="cat-pill trust">TRUST AND VERIFY • ZERO SECRET BACKDOORS</span>
+      </div>
+      <h1 class="product-title offensive-title">ThreatTracker BAZA (בְּזַע)</h1>
+      <p class="product-lead">
+        <em>Aramaic for "to pierce, cleave, or bore through."</em> An offline-first, cryptographically scope-locked security testing suite built for vetted red teams, security consultancies, and enterprise DevSecOps — with unbypassable legal guardrails bolted in from Day 1.
+      </p>
+      <div class="wp-download-bar">
+        <a href="whitepapers/baza-whitepaper.pdf" target="_blank" rel="noopener noreferrer" class="btn-primary">DOWNLOAD TECHNICAL WHITEPAPER (PDF) ↗</a>
+        <a href="whitepapers/baza-solution-brief.pdf" target="_blank" rel="noopener noreferrer" class="btn-outline">1-PAGE SOLUTION BRIEF (PDF) ↗</a>
+        <a href="mailto:support@threattrackerlabs.com?subject=ThreatTracker%20BAZA%20B2B%20Vetting%20Request" class="btn-ghost">REQUEST B2B VETTING &amp; INVOICE</a>
+      </div>
+
+      <div class="glass-panel eli5-box offensive-border spotlight-card">
+        <h2>Explain It Simply (Even a 6-Year-Old Gets It)</h2>
+        <p>Imagine you own a bank vault or a hospital. Before a real burglar tries to break in, you hire a <strong>trusted locksmith</strong> to test every door and window legally.</p>
+        <p>Ordinary hacking tools on the internet have <strong>no fence and no receipt</strong>: one tiny typo in an IP address and a tester can accidentally poke the wrong company — and if something goes wrong, plain text logs can be edited or deleted.</p>
+        <p><strong>ThreatTracker BAZA</strong> puts <strong>three locks in front of every tool</strong>: (1) an unpickable offline <strong>Padlock</strong> only vetted companies get, (2) a signed <strong>Property-Line Fence</strong> (<code>.baza-scope</code>) that physically refuses to touch any computer outside the client's written permission slip, and (3) an <strong>Airplane Black Box</strong> (<code>.baza-audit.jsonl</code>) where every single action is wax-sealed so nobody can fake history.</p>
+      </div>
+    </section>
+
+    <section class="section-wrap reveal" style="padding-top:1rem;">
+      <div class="section-head">
+        <span class="eyebrow">01 // WHY YOU NEED IT</span>
+        <h2>Built to Protect the Tester, the Client, and the Law</h2>
+      </div>
+      <div class="why-grid">
+        <article class="glass-panel usecase-card spotlight-card">
+          <span class="usecase-meta orange">STOP ACCIDENTS COLD</span>
+          <h3>Signed Property-Line Fence</h3>
+          <p>Every engagement loads a signed <code>.baza-scope</code> permission slip listing approved IPs, domains, explicit do-not-touch exclusions, and exact UTC job dates. Exclusions always beat inclusions — and post-DNS checks block sneaky redirects to cloud metadata (<code>169.254.169.254</code>).</p>
+        </article>
+        <article class="glass-panel usecase-card spotlight-card">
+          <span class="usecase-meta orange">AUDIT-READY RECEIPTS</span>
+          <h3>Tamper-Proof Black Box</h3>
+          <p>Every allowed run <em>and</em> every blocked attempt is written to a SHA-256 hash-chained logbook. Changing even one character breaks the chain at that exact line — giving SOC 2, HIPAA, PCI-DSS, and cyber-insurance auditors mathematical proof.</p>
+        </article>
+        <article class="glass-panel usecase-card spotlight-card">
+          <span class="usecase-meta orange">ZERO BACKDOORS</span>
+          <h3>Defense-First Supremacy</h3>
+          <p>ThreatTracker Labs never hides secret backdoors. Instead, every BAZA module registers a paired <strong>ThreatTracker GALA</strong> detection signature <em>first</em> — keeping defenders permanently one step ahead transparently and ethically.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-wrap reveal">
+      <div class="section-head">
+        <span class="eyebrow">02 // REAL-WORLD USE-CASE EXAMPLES</span>
+        <h2>How Real Organizations Use ThreatTracker BAZA</h2>
+      </div>
+      <div class="usecase-grid">
+        <article class="glass-panel usecase-card spotlight-card">
+          <span class="usecase-meta">SCENARIO A • REGIONAL BANK AUDIT</span>
+          <h3>Testing the Bank Without Touching Live Wires</h3>
+          <p>A community bank hires a vetted security firm for a 14-day perimeter check, but forbids touching their payment gateway (<code>198.51.100.1</code>) or <code>payments.staging.bank.com</code>. BAZA enforces both exclusions automatically, flags expiring TLS certificates and missing security headers, automatically shuts off on Day 15, and hands the Board a tamper-proof Black-Box receipt.</p>
+        </article>
+        <article class="glass-panel usecase-card spotlight-card">
+          <span class="usecase-meta">SCENARIO B • DEVSECOPS PRE-LAUNCH CHECK</span>
+          <h3>Catching Cloud Misconfigurations Before Launch Day</h3>
+          <p>Before shipping a new customer portal, an internal engineering team runs <code>tls_audit</code>, <code>http_surface_audit</code>, and <code>tcp_service_audit</code> inside their staging scope — catching wildcard CORS with credentials, insecure cookies, server banner leaks, and forgotten open Redis/MongoDB ports in minutes.</p>
+        </article>
+        <article class="glass-panel usecase-card spotlight-card">
+          <span class="usecase-meta">SCENARIO C • PURPLE TEAM + GALA</span>
+          <h3>Proving Your Defensive Sensors Actually Fire</h3>
+          <p>Running BAZA alongside <strong>ThreatTracker GALA</strong> lets SOC leaders verify detection rules without panic. BAZA stamps open provenance headers (<code>User-Agent: ThreatTracker-BAZA/0.1 ... Trace=TTB-...</code>) so GALA correlates authorized tests instantly.</p>
+        </article>
+        <article class="glass-panel usecase-card spotlight-card">
+          <span class="usecase-meta">SCENARIO D • FORENSIC LEAK ACCOUNTABILITY</span>
+          <h3>Tracing Leaked Reports Back to the Exact Buyer</h3>
+          <p>Every BAZA report embeds a visible header <em>and</em> a hidden forensic watermark inside the body. Even if a leaker deletes the top header before posting a report online, <code>baza inspect-watermark</code> recovers the buyer's exact serial number so their mTLS update badge can be revoked immediately.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-wrap reveal">
+      <div class="section-head">
+        <span class="eyebrow">03 // VERIFIED CAPABILITIES (73/73 AUTOMATED PROOF TESTS PASSING)</span>
+        <h2>What Ships in ThreatTracker BAZA v0.1.0 Today</h2>
+      </div>
+      <div class="spec-table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Layer / Module</th>
+              <th>What It Does</th>
+              <th>Paired GALA / Security Proof</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>baza/licensing</code></td><td>Offline asymmetric Ed25519 license padlock (time-bounded leases, offline CRL, laptop &amp; VM friendly)</td><td>Zero phone-home; 1-byte tamper breaks signature</td></tr>
+            <tr><td><code>baza/scope</code></td><td>Signed <code>.baza-scope</code> fence (CIDR, domain, wildcards, exclusions, dates, license binding)</td><td>Blocks <code>::ffff:</code> IPv6 tricks, <code>@</code> URLs &amp; <code>169.254.169.254</code></td></tr>
+            <tr><td><code>baza/audit</code></td><td>Dual-layer forensic watermarking + SHA-256 hash-chained <code>.baza-audit.jsonl</code> Black Box</td><td>Survives header stripping; pinpoints tampered lines</td></tr>
+            <tr><td><code>tls_audit</code></td><td>Validates TLS version, weak ciphers, expired/expiring X.509 certificates, self-signed posture</td><td><code>GALA-BAZA-TLS-001</code> (Defense-First Registered)</td></tr>
+            <tr><td><code>http_surface_audit</code></td><td>Audits HSTS, CSP, nosniff, clickjacking, server version leaks, dangerous CORS, weak cookies</td><td><code>GALA-BAZA-HTTP-002</code> (Open Trace Header)</td></tr>
+            <tr><td><code>tcp_service_audit</code></td><td>Bounded (&le;64 ports), rate-limited service &amp; banner inventory flagging exposed FTP/Telnet/RDP/Redis</td><td><code>GALA-BAZA-TCP-003</code> (Rate-Limited &amp; Scope-Locked)</td></tr>
+            <tr><td><code>packaging</code> &amp; <code>legal_ops</code></td><td>Leak-audited Linux crate (60s Ubuntu/Debian/Kali install), offline mTLS Update CA, KYB/OFAC vetting</td><td>Non-Stripe B2B ACH/Wire invoicing only (Rule #6)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-wrap reveal">
+      <div class="glass-panel cta-banner spotlight-card">
+        <div>
+          <h2>Ready for Vetted B2B Onboarding?</h2>
+          <p>ThreatTracker BAZA is licensed exclusively to verified organizations via corporate domain KYB, OFAC/EAR screening, signed EULA/LOA, and B2B ACH/Wire invoicing — strictly separated from GALA's self-serve Stripe billing.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+          <a href="mailto:support@threattrackerlabs.com?subject=ThreatTracker%20BAZA%20B2B%20Onboarding" class="btn-primary">START B2B VETTING →</a>
+          <a href="whitepapers/baza-whitepaper.pdf" target="_blank" rel="noopener noreferrer" class="btn-outline">READ FULL WHITEPAPER (PDF) ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-bar" role="contentinfo">
+    <div class="footer-brand"><strong>THREATTRACKER LABS LLC</strong><span>Sovereign Cybersecurity &amp; Autonomous AI Systems R&amp;D</span></div>
+    <div class="footer-links">
+      <a href="index.html">Home</a><span aria-hidden="true">•</span>
+      <a href="whitepapers.html">Whitepapers</a><span aria-hidden="true">•</span>
+      <a href="https://threat-tracker.org" target="_blank" rel="noopener noreferrer">GALA v2.0 Storefront</a><span aria-hidden="true">•</span>
+      <a href="mailto:support@threattrackerlabs.com">support@threattrackerlabs.com</a>
+    </div>
+  </footer>
+  <script defer src="app.js"></script>
+</body>
+</html>

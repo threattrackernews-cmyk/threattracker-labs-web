@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CipherWatch v2.3 | Zero-Egress Jira Secret &amp; CVE Guard — ThreatTracker Labs</title>
+  <meta name="description" content="Plain-English buyer guide & whitepaper for CipherWatch: Runs on Atlassian Forge with 0 bytes external data egress, stopping leaked API keys, private certs, and CVEs inside Jira Cloud." />
+  <link rel="canonical" href="https://threattrackerlabs.com/cipherwatch.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f97316'/%3E%3Cstop offset='100%25' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%2303060c'/%3E%3Cpath d='M32 8L52 16V31C52 44 43 52 32 56C21 52 12 44 12 31V16L32 8Z' fill='none' stroke='url(%23g)' stroke-width='4'/%3E%3Ccircle cx='32' cy='31' r='7' fill='%23f97316'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient-aurora" aria-hidden="true"></div>
+  <div class="blueprint-grid" aria-hidden="true"></div>
+  <div class="scanline-overlay" aria-hidden="true"></div>
+
+  <header class="hud-nav" role="banner">
+    <a href="index.html" class="brand" aria-label="ThreatTracker Labs Home">
+      <svg class="brand-crest" viewBox="0 0 36 36" width="32" height="32" aria-hidden="true">
+        <defs><linearGradient id="crestGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f97316" /><stop offset="100%" stop-color="#38bdf8" /></linearGradient></defs>
+        <path d="M18 3L31 8.5V17.5C31 25.5 25.3 30.8 18 33.5C10.7 30.8 5 25.5 5 17.5V8.5L18 3Z" fill="rgba(5,9,18,0.85)" stroke="url(#crestGrad)" stroke-width="2" />
+        <circle cx="18" cy="17.5" r="4.2" fill="#f97316" />
+        <circle cx="18" cy="17.5" r="8" fill="none" stroke="#38bdf8" stroke-width="1" stroke-dasharray="3 3" />
+      </svg>
+      <div class="brand-copy">
+        <span class="brand-name">THREATTRACKER LABS</span>
+        <span class="brand-sub"><span class="pulse-dot"></span> SOVEREIGN R&amp;D STUDIO</span>
+      </div>
+    </a>
+    <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu"><span></span><span></span><span></span></button>
+    <nav id="primary-nav" class="nav-links" aria-label="Primary Navigation">
+      <div class="nav-dropdown">
+        <button type="button" class="dropdown-trigger defensive-trigger" aria-expanded="false" aria-haspopup="true">DEFENSIVE TOOLS <span class="dropdown-caret" aria-hidden="true">▾</span></button>
+        <div class="dropdown-menu" role="menu">
+          <a href="https://threat-tracker.org" target="_blank" rel="noopener noreferrer" class="dropdown-item" role="menuitem"><strong>ThreatTracker GALA v2.0 <span class="dd-tag cyan">THREAT-TRACKER.ORG ↗</span></strong><span>Air-gapped Linux DFIR, RAM memory radar &amp; offline AI triage.</span></a>
+          <a href="cipherwatch.html" class="dropdown-item" role="menuitem"><strong>CipherWatch v2.3 <span class="dd-tag cyan">JIRA FORGE</span></strong><span>Zero-egress Jira secret &amp; CVE guard (0 bytes leave Atlassian).</span></a>
+          <a href="aegistrace.html" class="dropdown-item" role="menuitem"><strong>AegisTrace <span class="dd-tag green">91.1% SAVINGS</span></strong><span>Multi-agent AI fraud swarm defense &amp; LLM token-cost reducer.</span></a>
+          <a href="faraday-ids.html" class="dropdown-item" role="menuitem"><strong>Headless Faraday IDS <span class="dd-tag cyan">$49 • NEXT</span></strong><span>One-time Linux intrusion sensor with instant Software Faraday lockdown.</span></a>
+        </div>
+      </div>
+      <div class="nav-dropdown">
+        <button type="button" class="dropdown-trigger offensive-trigger" aria-expanded="false" aria-haspopup="true">OFFENSIVE TOOLS <span class="dropdown-caret" aria-hidden="true">▾</span></button>
+        <div class="dropdown-menu offensive-menu" role="menu">
+          <a href="baza.html" class="dropdown-item" role="menuitem"><strong>ThreatTracker BAZA (בְּזַע) <span class="dd-tag orange">B2B VETTED</span></strong><span>Scope-locked, offline Ed25519 authorized red-team validation suite.</span></a>
+        </div>
+      </div>
+      <a href="whitepapers.html">WHITEPAPERS</a>
+      <a href="index.html#founder">FOUNDER</a>
+      <a href="https://threat-tracker.org" target="_blank" rel="noopener noreferrer" class="nav-cta">DEPLOY GALA ↗</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="product-hero">
+      <div class="product-eyebrow-row">
+        <span class="cat-pill defensive">DEFENSIVE DEVSECOPS • ATLASSIAN FORGE v2.3.0</span>
+        <span class="cat-pill trust">RUNS ON ATLASSIAN • 0 BYTES EXTERNAL EGRESS</span>
+      </div>
+      <h1 class="product-title">CipherWatch for Jira Cloud</h1>
+      <p class="product-lead">
+        Catches leaked AWS keys, Stripe tokens, PEM private keys, and critical CVEs inside Jira tickets in seconds — without sending a single letter of your company's tickets outside Atlassian's cloud.
+      </p>
+      <div class="wp-download-bar">
+        <a href="whitepapers/cipherwatch-whitepaper.pdf" target="_blank" rel="noopener noreferrer" class="btn-primary">DOWNLOAD TECHNICAL WHITEPAPER (PDF) ↗</a>
+        <a href="whitepapers/cipherwatch-solution-brief.pdf" target="_blank" rel="noopener noreferrer" class="btn-outline">1-PAGE SOLUTION BRIEF (PDF) ↗</a>
+        <a href="mailto:support@threattrackerlabs.com?subject=CipherWatch%20Enterprise%20Deployment%20Inquiry" class="btn-ghost">REQUEST ENTERPRISE DEMO</a>
+      </div>
+
+      <div class="glass-panel eli5-box spotlight-card">
+        <h2>Explain It Simply (Even a 6-Year-Old Gets It)</h2>
+        <p>Every day at software companies, busy developers paste error logs into <strong>Jira tickets</strong>. By mistake, those logs constantly include live AWS keys, Stripe keys, or database passwords — just like writing your house safe combination on a sticky note and taping it to the office fridge.</p>
+        <p>Most security scanners copy your tickets out to somebody else's cloud server to read them, which legal teams hate. <strong>CipherWatch lives 100% inside Atlassian's own house</strong> (<code>0 bytes</code> ever sent outside Jira). The second a secret or critical bug (<code>CVE</code>) shows up in a ticket, CipherWatch raises a red flag and tells your team exactly how to lock the door.</p>
+      </div>
+    </section>
+
+    <section class="section-wrap reveal" style="padding-top:1rem;">
+      <div class="section-head">
+        <span class="eyebrow">01 // WHY YOU NEED IT</span>
+        <h2>Stop Ticket Leaks Without Failing InfoSec Procurement</h2>
+      </div>
+      <div class="why-grid">
+        <article class="glass-panel usecase-card spotlight-card">
+          <span class="usecase-meta">ZERO EXTERNAL EGRESS</span>
+          <h3>Passes InfoSec in 2 Minutes</h3>
+          <p>CipherWatch's Forge manifest declares zero external HTTP fetches (<code>Runs on Atlassian</code> eligible). Your Jira tickets never leave Atlassian's boundary.</p>
+        </article>
+        <article class="glass-panel usecase-card spotlight-card">
+          <span class="usecase-meta">INSTANT P1 TRIAGE</span>
+          <h3>Catches Real House Keys</h3>
+          <p>Detects AWS access keys, GitHub tokens, Stripe live keys, OpenAI/LLM keys, PEM private keys, database strings, and critical <code>CVE</code> mentions automatically.</p>
+        </article>
+        <article class="glass-panel usecase-card spotlight-card">
+          <span class="usecase-meta">PRODUCTION HARDENED</span>
+          <h3>Zero Crash, Zero Noise</h3>
+          <p>Live on Atlassian Forge <code>production v2.3.0</code> with <code>forge lint</code> 0 issues, 4/4 automated tests passing, null-payload guards, and verified Jira API status checks.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-wrap reveal">
+      <div class="section-head">
+        <span class="eyebrow">02 // REAL-WORLD USE-CASE EXAMPLES</span>
+        <h2>Where CipherWatch Pays for Itself on Day One</h2>
+      </div>
+      <div class="usecase-grid">
+        <article class="glass-panel usecase-card spotlight-card">
+          <span class="usecase-meta">SCENARIO A • FRIDAY PRODUCTION OUTAGE</span>
+          <h3>Stopping a Leaked AWS + Stripe Key Before the Weekend</h3>
+          <p>A developer debugging a failed checkout pastes a stack trace containing live payment and cloud keys into Jira ticket <code>PAY-418</code>. CipherWatch immediately flags <code>P1 CRITICAL</code> in the Jira panel and posts a step-by-step key-rotation checklist on the ticket.</p>
+        </article>
+        <article class="glass-panel usecase-card spotlight-card">
+          <span class="usecase-meta">SCENARIO B • REGULATED HEALTHCARE / FINTECH</span>
+          <h3>Securing Jira Under HIPAA &amp; SOC 2 Rules</h3>
+          <p>A healthcare IT director needs secret scanning in Jira Cloud, but compliance forbids third-party SaaS data processors. Because CipherWatch runs 100% natively on Atlassian Forge with zero egress, procurement approves it immediately.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-wrap reveal">
+      <div class="glass-panel cta-banner spotlight-card">
+        <div>
+          <h2>Want CipherWatch in Your Jira Cloud?</h2>
+          <p>Download the plain-English Technical Whitepaper or contact ThreatTracker Labs for Atlassian Forge deployment and upcoming v3.0 Bitbucket PR merge-check early access.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+          <a href="whitepapers/cipherwatch-whitepaper.pdf" target="_blank" rel="noopener noreferrer" class="btn-primary">DOWNLOAD WHITEPAPER (PDF) ↗</a>
+          <a href="mailto:support@threattrackerlabs.com?subject=CipherWatch%20Deployment" class="btn-outline">CONTACT ENGINEERING</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-bar" role="contentinfo">
+    <div class="footer-brand"><strong>THREATTRACKER LABS LLC</strong><span>Sovereign Cybersecurity &amp; Autonomous AI Systems R&amp;D</span></div>
+    <div class="footer-links">
+      <a href="index.html">Home</a><span aria-hidden="true">•</span>
+      <a href="whitepapers.html">Whitepapers</a><span aria-hidden="true">•</span>
+      <a href="https://threat-tracker.org" target="_blank" rel="noopener noreferrer">GALA v2.0 Storefront</a><span aria-hidden="true">•</span>
+      <a href="mailto:support@threattrackerlabs.com">support@threattrackerlabs.com</a>
+    </div>
+  </footer>
+  <script defer src="app.js"></script>
+</body>
+</html>
