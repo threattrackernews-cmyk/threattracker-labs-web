@@ -1,4 +1,4 @@
-# ThreatTracker BAZA (בְּזַע) — Executive Solution Brief (1-Page Datasheet)
+# ThreatTracker BAZA בְּזַע — Executive Solution Brief (1-Page Datasheet)
 
 **Authorized Offensive Security & Red-Team Validation Suite**  
 **ThreatTracker Labs LLC** | Oberlin, KS | https://threattrackerlabs.com | B2B Vetted Licensing Only
@@ -6,7 +6,7 @@
 ---
 
 ## What Is ThreatTracker BAZA? (In Plain English)
-Before real attackers test your network, your security team needs to check your own locks. **ThreatTracker BAZA** (*Aramaic: "to pierce or cleave"*) is an **offline-first, cryptographically scope-locked security validation suite** built for legitimate red teams, security consultancies, and enterprise DevSecOps engineers. Unlike ordinary pentesting tools that anyone can run anywhere with zero guardrails, BAZA bolts **three unbypassable safety locks** directly in front of every testing module — with **zero secret backdoors** and **zero cloud spyware**.
+Before real attackers test your network, your security team needs to check your own locks. **ThreatTracker BAZA בְּזַע** is an **offline-first, cryptographically scope-locked security validation suite** built for legitimate red teams, security consultancies, and enterprise DevSecOps engineers. Unlike ordinary pentesting tools that anyone can run anywhere with zero guardrails, BAZA bolts **three unbypassable safety locks** directly in front of every testing module — with **zero secret backdoors** and **zero cloud spyware**.
 
 ---
 

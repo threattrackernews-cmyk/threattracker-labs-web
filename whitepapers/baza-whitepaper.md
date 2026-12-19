@@ -1,4 +1,4 @@
-# ThreatTracker BAZA (בְּזַע) — Technical Whitepaper & Plain-English Buyer Guide
+# ThreatTracker BAZA בְּזַע — Technical Whitepaper & Plain-English Buyer Guide
 
 **Version:** 0.1.0  
 **Vendor:** ThreatTracker Labs LLC — Oberlin, Kansas, USA  
@@ -20,7 +20,7 @@ The problem with ordinary hacking tools on the internet today is simple:
 - They have **no tamper-proof receipt**: if something goes wrong, nobody can mathematically prove *what* ran, *when* it ran, or *who* ran it.
 - Many commercial suites phone home to cloud servers — which breaks air-gapped and high-security environments.
 
-**ThreatTracker BAZA (`בְּזַע` — Aramaic for *"to pierce, cleave, or bore through"*)** fixes every single one of those problems from the concrete slab up.
+**ThreatTracker BAZA בְּזַע** fixes every single one of those problems from the concrete slab up.
 
 Think of BAZA as a **locked, fenced, black-box-recorded security testing kit**:
 1. **The Unpickable Padlock (`.baza-lic`):** Only vetted, legal companies get a signed offline key minted by ThreatTracker Labs. No internet connection required, and changing even 1 letter breaks the lock.

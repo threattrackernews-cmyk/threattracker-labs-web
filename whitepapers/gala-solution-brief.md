@@ -1,4 +1,4 @@
-# ThreatTracker GALA (גְּלָא) v2.0 — Executive Solution Brief (1-Page Datasheet)
+# ThreatTracker GALA גְּלָא v2.0 — Executive Solution Brief (1-Page Datasheet)
 
 **Air-Gapped Linux DFIR, Memory Radar & AppSec Appliance**  
 **ThreatTracker Labs LLC** | Oberlin, KS | Storefront: https://threat-tracker.org | R&D: https://threattrackerlabs.com
@@ -6,7 +6,7 @@
 ---
 
 ## What Is ThreatTracker GALA? (In Plain English)
-Most security tools stop working the moment you unplug the internet — or they force you to upload sensitive company data to third-party cloud servers. **ThreatTracker GALA** (*Aramaic: "to uncover or reveal"*) is a **100% offline, air-gapped security appliance** that runs directly on your Linux workstation. In a tiny **1.65 MB** package, it hunts invisible memory-only malware, spots hidden hacker C2 heartbeats, verifies binary integrity, and writes plain-English executive reports using local offline AI — with **zero bytes of cloud egress**.
+Most security tools stop working the moment you unplug the internet — or they force you to upload sensitive company data to third-party cloud servers. **ThreatTracker GALA גְּלָא** is a **100% offline, air-gapped security appliance** that runs directly on your Linux workstation. In a tiny **1.65 MB** package, it hunts invisible memory-only malware, spots hidden hacker C2 heartbeats, verifies binary integrity, and writes plain-English executive reports using local offline AI — with **zero bytes of cloud egress**.
 
 ---
 

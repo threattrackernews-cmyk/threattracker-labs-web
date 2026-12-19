@@ -1,4 +1,4 @@
-# ThreatTracker GALA (גְּלָא) v2.0 / v3.0 — Technical Whitepaper & Plain-English Buyer Guide
+# ThreatTracker GALA גְּלָא v2.0 / v3.0 — Technical Whitepaper & Plain-English Buyer Guide
 
 **Product Category:** Air-Gapped Defensive DFIR, Memory Radar & AppSec Appliance  
 **Vendor:** ThreatTracker Labs LLC — Oberlin, Kansas, USA  
@@ -13,7 +13,7 @@ Imagine you have a locked bank vault sitting in a basement with **no internet ca
 
 Most modern antivirus tools are **useless** in that vault because they have to upload your secret files to somebody else's cloud server just to ask, *"Hey, is this a virus?"*
 
-**ThreatTracker GALA (`גְּלָא` — Aramaic for *"to uncover or reveal what is hidden"*)** is a **night-vision guard dog that lives completely inside your vault**. It never needs the internet. It never sends a single byte of your company's secrets to the cloud.
+**ThreatTracker GALA גְּלָא** is a **night-vision guard dog that lives completely inside your vault**. It never needs the internet. It never sends a single byte of your company's secrets to the cloud.
 
 Inside one tiny, self-contained **1.65 MB** Linux package, GALA watches for the sneakiest modern cyberattacks in three ways:
 1. **Catches invisible memory spies (`CCE-BGT`):** Even if a hacker deletes their virus file off the hard drive and tries to hide purely in RAM memory, GALA measures memory randomness and live network sockets to spot the hidden intruder.
