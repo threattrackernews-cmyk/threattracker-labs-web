@@ -1,7 +1,7 @@
 # ThreatTracker BAZA בְּזַע — Executive Solution Brief (1-Page Datasheet)
 
 **Authorized Offensive Security & Red-Team Validation Suite**  
-**ThreatTracker Labs LLC** | Oberlin, KS | https://threattrackerlabs.com | B2B Vetted Licensing Only
+**ThreatTracker Labs LLC** | United States | https://threattrackerlabs.com | B2B Vetted Licensing Only
 
 ---
 

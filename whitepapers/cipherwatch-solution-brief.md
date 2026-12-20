@@ -1,7 +1,7 @@
 # CipherWatch v2.3.0 — Executive Solution Brief (1-Page Datasheet)
 
 **Zero-Egress Atlassian Forge Secret & CVE Guard for Jira Cloud**  
-**ThreatTracker Labs LLC** | Oberlin, KS | https://threattrackerlabs.com/cipherwatch.html
+**ThreatTracker Labs LLC** | United States | https://threattrackerlabs.com/cipherwatch.html
 
 ---
 

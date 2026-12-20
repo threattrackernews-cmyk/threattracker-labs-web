@@ -1,7 +1,7 @@
 # ThreatTracker Faraday Sentinel v1.0.0 — Executive Solution Brief (1-Page Datasheet)
 
 **Headless Linux Intrusion Detection & Instant "Software Faraday Mode" Lockdown**  
-**ThreatTracker Labs LLC** | Oberlin, KS | https://threattrackerlabs.com/faraday-ids | `$49` One-Time License
+**ThreatTracker Labs LLC** | United States | https://threattrackerlabs.com/faraday-ids | `$49` One-Time License
 
 ---
 

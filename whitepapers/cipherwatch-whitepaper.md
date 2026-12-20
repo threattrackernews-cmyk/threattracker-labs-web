@@ -1,7 +1,7 @@
 # CipherWatch v2.3.0 — Technical Whitepaper & Plain-English Buyer Guide
 
 **Product Category:** Zero-Egress Atlassian Forge DevSecOps & Secret/CVE Guard for Jira  
-**Vendor:** ThreatTracker Labs LLC — Oberlin, Kansas, USA  
+**Vendor:** ThreatTracker Labs LLC — United States  
 **Website:** https://threattrackerlabs.com  
 **Compliance Badge:** *Runs on Atlassian Eligible — 0 Bytes External Data Egress*
 

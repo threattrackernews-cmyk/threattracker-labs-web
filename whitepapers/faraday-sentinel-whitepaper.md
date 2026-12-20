@@ -1,7 +1,7 @@
 # ThreatTracker Faraday Sentinel v1.0.0 — Technical Whitepaper & Plain-English Buyer Guide
 
 **Product Category:** Headless Linux Intrusion Detection & Instant "Software Faraday Mode" Lockdown  
-**Vendor:** ThreatTracker Labs LLC — Oberlin, Kansas, USA  
+**Vendor:** ThreatTracker Labs LLC — United States  
 **Website:** https://threattrackerlabs.com/faraday-ids  
 **Pricing Model:** `$49` One-Time License — Zero Monthly Subscriptions, Zero Cloud Spyware
 
