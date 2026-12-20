@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ThreatTracker CHAKIMA חכימא | Verified Payload Delivery</title>
+  <link rel="icon" type="image/png" href="/chakima/assets/icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/chakima/styles.css" />
+</head>
+<body>
+  <div class="ambient-aurora" aria-hidden="true"></div>
+  <div class="blueprint-grid" aria-hidden="true"></div>
+  <div class="scanline-overlay" aria-hidden="true"></div>
+
+  <header class="hud-nav">
+    <a href="/chakima/" class="brand">
+      <svg class="brand-crest" viewBox="0 0 36 36" width="34" height="34" aria-hidden="true">
+        <defs>
+          <linearGradient id="crestGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f97316" />
+            <stop offset="100%" stop-color="#38bdf8" />
+          </linearGradient>
+        </defs>
+        <path d="M18 3L31 8.5V17.5C31 25.5 25.3 30.8 18 33.5C10.7 30.8 5 25.5 5 17.5V8.5L18 3Z" fill="rgba(5,9,18,0.88)" stroke="url(#crestGrad)" stroke-width="2" />
+        <circle cx="18" cy="17.5" r="4.2" fill="#f97316" />
+        <circle cx="18" cy="17.5" r="8.2" fill="none" stroke="#38bdf8" stroke-width="1" stroke-dasharray="3 3" />
+      </svg>
+      <div class="brand-copy">
+        <span class="brand-name">THREATTRACKER LABS // CHAKIMA חכימא</span>
+        <span class="brand-sub"><span class="pulse-dot"></span> VERIFIED PAYLOAD DELIVERY • גלא · בזא</span>
+      </div>
+    </a>
+    <a href="/chakima/" class="btn-outline" style="padding: 0.55rem 0.95rem; font-size: 0.72rem;">← BACK TO CHAKIMA</a>
+  </header>
+
+  <main class="section-wrap" style="padding-top: 2rem;">
+    <div id="loading-box" class="glass-panel receipt-card" style="text-align: center;">
+      <h2 style="font-family: 'Space Grotesk', sans-serif; margin-bottom: 0.5rem;">Verifying Your CHAKIMA Access...</h2>
+      <p style="color: var(--muted);">Issuing your offline lifetime license key and HMAC-signed payload links.</p>
+    </div>
+
+    <div id="error-box" class="glass-panel receipt-card" style="display: none; border-color: rgba(239,68,68,0.55);">
+      <h2 style="color: #f87171; font-family: 'Space Grotesk', sans-serif; margin-bottom: 0.5rem;">Could Not Verify Access</h2>
+      <p id="error-detail" style="color: var(--muted); margin-bottom: 1.2rem;"></p>
+      <a href="/chakima/#download" class="btn-primary">RETURN TO CHECKOUT</a>
+    </div>
+
+    <div id="success-box" class="glass-panel receipt-card" style="display: none;">
+      <div class="pill-row">
+        <span id="grant-pill" class="telemetry-chip green"><span class="dot-green"></span> VERIFIED • ALL 5 PLATFORMS UNLOCKED</span>
+        <span class="telemetry-chip cyan">AIR-GAP READY • ZERO PHONE-HOME</span>
+      </div>
+      <h1 style="font-family: 'Space Grotesk', sans-serif; font-size: 2rem; margin-bottom: 0.5rem;">
+        Your CHAKIMA Payloads Are Ready
+      </h1>
+      <p style="color: var(--muted); font-size: 0.94rem;">
+        Save your offline lifetime license key below. Signed links remain active for 24 hours.
+        Every archive includes air-gap USB deployment instructions.
+      </p>
+
+      <div class="license-box">
+        <div>
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; color: var(--muted); letter-spacing: 0.1em;">
+            OFFLINE LIFETIME LICENSE KEY (ZERO DRM PHONE-HOME)
+          </div>
+          <div id="license-key" class="license-key">CHAKIMA-XXXX-XXXX-XXXX-XXXX</div>
+        </div>
+        <button id="copy-key-btn" class="btn-primary" type="button">COPY LICENSE KEY</button>
+      </div>
+
+      <div class="glass-panel" style="padding: 1.35rem; margin-bottom: 1.6rem; border-color: rgba(34,197,94,0.45); background: rgba(34,197,94,0.07);">
+        <span class="card-tag green" style="margin-bottom: 0.6rem; display: inline-block;">APPLE iPHONE / iPAD &amp; INSTANT MOBILE PWA</span>
+        <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; margin-bottom: 0.4rem;">
+          Install Directly To Your Home Screen (Zero App Store)
+        </h3>
+        <p style="color: #cbd5e1; font-size: 0.88rem; margin-bottom: 1rem;">
+          On iPhone or iPad, open the link below in Safari, tap <strong>Share → Add to Home Screen</strong>.
+          CHAKIMA installs full-screen with its own encrypted local vault directly on your device.
+        </p>
+        <a id="instant-app-link" href="/chakima/app/" class="btn-green">LAUNCH INSTANT OFFLINE APP →</a>
+      </div>
+
+      <div class="eyebrow" style="margin-bottom: 0.4rem;">DIRECT SIGNED PLATFORM PAYLOADS</div>
+      <div id="download-grid" class="download-grid"></div>
+    </div>
+  </main>
+
+  <script>
+    function fmtBytes(bytes) {
+      if (!bytes || bytes <= 0) return 'Ready';
+      const units = ['B', 'KB', 'MB', 'GB'];
+      let i = 0; let v = bytes;
+      while (v >= 1024 && i < units.length - 1) { v /= 1024; i++; }
+      return `${v.toFixed(i >= 2 ? 1 : 0)} ${units[i]}`;
+    }
+
+    async function verify() {
+      const params = new URLSearchParams(window.location.search);
+      const sessionId = params.get('session_id') || '';
+      const proof = params.get('proof') || '';
+      const vipToken = params.get('vip_token') || '';
+      let platform = params.get('platform') || '';
+      if (!platform) {
+        try { platform = localStorage.getItem('chakima_selected_platform') || ''; } catch {}
+      }
+
+      const loadingBox = document.getElementById('loading-box');
+      const errorBox = document.getElementById('error-box');
+      const successBox = document.getElementById('success-box');
+
+      try {
+        const q = new URLSearchParams({ session_id: sessionId, proof, vip_token: vipToken, platform });
+        const res = await fetch(`/api/chakima/verify-session?${q.toString()}`);
+        const data = await res.json();
+        if (!res.ok || !data.verified) {
+          throw new Error(data.error || 'Access verification failed.');
+        }
+
+        loadingBox.style.display = 'none';
+        successBox.style.display = 'block';
+        if (data.grantLabel) {
+          document.getElementById('grant-pill').innerHTML =
+            `<span class="dot-green"></span> ${data.grantLabel.toUpperCase()} • ALL 5 PLATFORMS UNLOCKED`;
+        }
+        document.getElementById('license-key').textContent = data.licenseKey;
+
+        document.getElementById('copy-key-btn').addEventListener('click', async () => {
+          await navigator.clipboard.writeText(data.licenseKey);
+          document.getElementById('copy-key-btn').textContent = 'COPIED ✓';
+        });
+
+        document.getElementById('instant-app-link').href = data.instantWebAppUrl;
+
+        const grid = document.getElementById('download-grid');
+        grid.innerHTML = '';
+        const sorted = [...data.downloads].sort((a, b) => Number(b.recommended) - Number(a.recommended));
+
+        for (const dl of sorted) {
+          const card = document.createElement('div');
+          card.className = `glass-panel dl-card${dl.recommended ? ' recommended' : ''}`;
+          card.innerHTML = `
+            <div>
+              ${dl.recommended ? '<span class="card-tag green" style="margin-bottom:0.5rem;display:inline-block;">MATCHED FOR YOUR DEVICE</span>' : ''}
+              <h3 style="font-family:'Space Grotesk',sans-serif;margin-bottom:0.3rem;">${dl.name}</h3>
+              <p style="font-size:0.84rem;color:var(--muted);margin-bottom:0.55rem;">${dl.installNote}</p>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--cyan);">
+                ${dl.filename} · ${fmtBytes(dl.sizeBytes)}
+              </div>
+            </div>
+            <a class="${dl.recommended ? 'btn-primary' : 'btn-outline'}" href="${dl.downloadUrl}" download>
+              DOWNLOAD ${dl.shortName.toUpperCase()} PAYLOAD ↓
+            </a>
+          `;
+          grid.appendChild(card);
+        }
+      } catch (err) {
+        loadingBox.style.display = 'none';
+        errorBox.style.display = 'block';
+        document.getElementById('error-detail').textContent =
+          err instanceof Error ? err.message : 'Unable to verify access.';
+      }
+    }
+
+    verify();
+  </script>
+</body>
+</html>
