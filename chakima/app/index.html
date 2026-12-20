@@ -261,6 +261,14 @@
       <label class="field-label">Counselor Name</label>
       <input class="field" id="cfg-assistant" value="CHAKIMA" />
 
+      <label style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:#c7d8f2;margin-top:4px;cursor:pointer;">
+        <input type="checkbox" id="cfg-natural-voice" checked />
+        Natural Human Voice (Strips robotic AI clichés &amp; varies rhythm)
+      </label>
+
+      <label class="field-label">Match My Writing Style (Optional 1–2 Paragraph Sample)</label>
+      <textarea class="field" id="cfg-style-sample" rows="3" placeholder="Paste a short sample of your own writing so CHAKIMA matches your natural tone and phrasing (stored only on your device)..."></textarea>
+
       <label class="field-label">Accent Color &amp; Independent Background Glow</label>
       <div style="display:flex;gap:10px;">
         <input class="field" type="color" id="cfg-accent" value="#00e5ff" style="height:40px;padding:4px;" />
@@ -292,6 +300,8 @@
         pronouns: 'they/them',
         honorific: '',
         assistant: 'CHAKIMA',
+        naturalVoice: true,
+        styleSample: '',
         accent: '#00e5ff',
         glow: '#00e5ff',
         endpoint: 'http://127.0.0.1:11434',
@@ -361,6 +371,12 @@
         `You are ${state.assistant} (חכימא), a private offline AI counselor by ThreatTracker Labs.`,
         `You are speaking with ${state.name}. Respect their pronouns: ${state.pronouns}.`,
         state.honorific ? `Address them as "${state.honorific}" when natural.` : '',
+        state.naturalVoice !== false
+          ? 'Write in a natural human voice: vary sentence length and rhythm, use plain everyday wording and natural contractions, avoid rigid formulaic templates, and never use cliché AI filler words like "delve", "tapestry", "moreover", "furthermore", "underscore", "testament", "in today\'s fast-paced landscape", or "in conclusion".'
+          : '',
+        state.styleSample && state.styleSample.trim()
+          ? `Match the natural tone, vocabulary, and cadence of this short writing sample from the user (without copying it verbatim): """${state.styleSample.trim().slice(0, 900)}"""`
+          : '',
         'Be concise, helpful, and sharp.',
       ].filter(Boolean).join(' ');
 
@@ -435,6 +451,8 @@
       document.getElementById('cfg-pronouns').value = state.pronouns;
       document.getElementById('cfg-honorific').value = state.honorific;
       document.getElementById('cfg-assistant').value = state.assistant;
+      document.getElementById('cfg-natural-voice').checked = state.naturalVoice !== false;
+      document.getElementById('cfg-style-sample').value = state.styleSample || '';
       document.getElementById('cfg-accent').value = state.accent;
       document.getElementById('cfg-glow').value = state.glow;
       document.getElementById('cfg-endpoint').value = state.endpoint;
@@ -448,6 +466,8 @@
       state.pronouns = document.getElementById('cfg-pronouns').value.trim() || 'they/them';
       state.honorific = document.getElementById('cfg-honorific').value.trim();
       state.assistant = document.getElementById('cfg-assistant').value.trim() || 'CHAKIMA';
+      state.naturalVoice = document.getElementById('cfg-natural-voice').checked;
+      state.styleSample = document.getElementById('cfg-style-sample').value.trim();
       state.accent = document.getElementById('cfg-accent').value;
       state.glow = document.getElementById('cfg-glow').value;
       state.endpoint = document.getElementById('cfg-endpoint').value.trim() || 'http://127.0.0.1:11434';
