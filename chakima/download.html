@@ -30,7 +30,7 @@
       </svg>
       <div class="brand-copy">
         <span class="brand-name">THREATTRACKER LABS // CHAKIMA חכימא</span>
-        <span class="brand-sub"><span class="pulse-dot"></span> VERIFIED PAYLOAD DELIVERY • גלא · בזא</span>
+        <span class="brand-sub"><span class="pulse-dot"></span> AES-256-GCM VERIFIED DELIVERY • גלא · בזא</span>
       </div>
     </a>
     <a href="/chakima/" class="btn-outline" style="padding: 0.55rem 0.95rem; font-size: 0.72rem;">← BACK TO CHAKIMA</a>
@@ -38,27 +38,27 @@
 
   <main class="section-wrap" style="padding-top: 2rem;">
     <div id="loading-box" class="glass-panel receipt-card" style="text-align: center;">
-      <h2 style="font-family: 'Space Grotesk', sans-serif; margin-bottom: 0.5rem;">Verifying Your CHAKIMA Access...</h2>
-      <p style="color: var(--muted);">Issuing your offline lifetime license key and HMAC-signed payload links.</p>
+      <h2 style="font-family: 'Space Grotesk', sans-serif; margin-bottom: 0.5rem;">Unwrapping Your AES-256-GCM Delivery Key...</h2>
+      <p style="color: var(--muted);">Verifying Stripe proof or Founder/VIP key locally via Web Crypto.</p>
     </div>
 
     <div id="error-box" class="glass-panel receipt-card" style="display: none; border-color: rgba(239,68,68,0.55);">
-      <h2 style="color: #f87171; font-family: 'Space Grotesk', sans-serif; margin-bottom: 0.5rem;">Could Not Verify Access</h2>
+      <h2 style="color: #f87171; font-family: 'Space Grotesk', sans-serif; margin-bottom: 0.5rem;">Access Not Verified</h2>
       <p id="error-detail" style="color: var(--muted); margin-bottom: 1.2rem;"></p>
-      <a href="/chakima/#download" class="btn-primary">RETURN TO CHECKOUT</a>
+      <a href="/chakima/#download" class="btn-primary">RETURN TO CHECKOUT / VIP ENTRY</a>
     </div>
 
     <div id="success-box" class="glass-panel receipt-card" style="display: none;">
       <div class="pill-row">
         <span id="grant-pill" class="telemetry-chip green"><span class="dot-green"></span> VERIFIED • ALL 5 PLATFORMS UNLOCKED</span>
-        <span class="telemetry-chip cyan">AIR-GAP READY • ZERO PHONE-HOME</span>
+        <span class="telemetry-chip cyan">AES-256-GCM DECRYPTED IN BROWSER • AIR-GAP READY</span>
       </div>
       <h1 style="font-family: 'Space Grotesk', sans-serif; font-size: 2rem; margin-bottom: 0.5rem;">
-        Your CHAKIMA Payloads Are Ready
+        Your CHAKIMA Payloads Are Unlocked
       </h1>
       <p style="color: var(--muted); font-size: 0.94rem;">
-        Save your offline lifetime license key below. Signed links remain active for 24 hours.
-        Every archive includes air-gap USB deployment instructions.
+        Save your offline lifetime license key below. Every payload is decrypted natively in your
+        browser via AES-256-GCM and saved directly to your device.
       </p>
 
       <div class="license-box">
@@ -83,7 +83,7 @@
         <a id="instant-app-link" href="/chakima/app/" class="btn-green">LAUNCH INSTANT OFFLINE APP →</a>
       </div>
 
-      <div class="eyebrow" style="margin-bottom: 0.4rem;">DIRECT SIGNED PLATFORM PAYLOADS</div>
+      <div class="eyebrow" style="margin-bottom: 0.4rem;">ENCRYPTED PAYLOADS (DECRYPT &amp; SAVE DIRECTLY)</div>
       <div id="download-grid" class="download-grid"></div>
     </div>
   </main>
@@ -97,14 +97,85 @@
       return `${v.toFixed(i >= 2 ? 1 : 0)} ${units[i]}`;
     }
 
-    async function verify() {
+    function b64ToBytes(b64) {
+      const bin = atob(b64);
+      return Uint8Array.from(bin, (c) => c.charCodeAt(0));
+    }
+
+    async function sha256Hex(str) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+      return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function unwrapEnvelope(secret, envelopes, uppercase = false) {
+      const clean = uppercase ? secret.trim().toUpperCase() : secret.trim();
+      const secretBytes = new TextEncoder().encode(clean);
+      let target = null;
+      for (const env of envelopes) {
+        const salt = b64ToBytes(env.salt);
+        const combined = new Uint8Array(salt.length + secretBytes.length);
+        combined.set(salt, 0);
+        combined.set(secretBytes, salt.length);
+        const digest = await crypto.subtle.digest('SHA-256', combined);
+        const tag = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 16);
+        if (tag === env.id) { target = { env, salt }; break; }
+      }
+      if (!target) return null;
+      const baseKey = await crypto.subtle.importKey('raw', secretBytes, 'PBKDF2', false, ['deriveKey']);
+      const kek = await crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt: target.salt, iterations: target.env.iter, hash: 'SHA-256' },
+        baseKey,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['decrypt']
+      );
+      const blob = b64ToBytes(target.env.blob);
+      const plainBuf = await crypto.subtle.decrypt(
+        { name: 'AES-GCM', iv: blob.slice(0, 12) },
+        kek,
+        blob.slice(12)
+      );
+      return JSON.parse(new TextDecoder().decode(plainBuf));
+    }
+
+    async function decryptAndSave(spec, payloadKey, btn) {
+      const origText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'DECRYPTING AES-256-GCM...';
+      try {
+        const res = await fetch(spec.encFile);
+        if (!res.ok) throw new Error(`Download failed (HTTP ${res.status})`);
+        const encBytes = new Uint8Array(await res.arrayBuffer());
+        const iv = encBytes.slice(0, 12);
+        const ct = encBytes.slice(12);
+        const plainBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, payloadKey, ct);
+        const blob = new Blob([plainBuf], { type: spec.mime });
+        const blobUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = blobUrl;
+        a.download = spec.filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 15000);
+        btn.textContent = `SAVED ${spec.shortName.toUpperCase()} ✓`;
+      } catch (err) {
+        btn.textContent = 'DECRYPTION FAILED — RETRY';
+      } finally {
+        setTimeout(() => {
+          btn.disabled = false;
+          if (!btn.textContent.includes('✓')) btn.textContent = origText;
+        }, 1200);
+      }
+    }
+
+    async function initDelivery() {
       const params = new URLSearchParams(window.location.search);
-      const sessionId = params.get('session_id') || '';
-      const proof = params.get('proof') || '';
-      const vipToken = params.get('vip_token') || '';
-      let platform = params.get('platform') || '';
-      if (!platform) {
-        try { platform = localStorage.getItem('chakima_selected_platform') || ''; } catch {}
+      const sessionId = (params.get('session_id') || '').trim();
+      const proof = (params.get('proof') || '').trim();
+      let preferredPlatform = (params.get('platform') || '').toLowerCase();
+      if (!preferredPlatform) {
+        try { preferredPlatform = localStorage.getItem('chakima_selected_platform') || ''; } catch {}
       }
 
       const loadingBox = document.getElementById('loading-box');
@@ -112,48 +183,76 @@
       const successBox = document.getElementById('success-box');
 
       try {
-        const q = new URLSearchParams({ session_id: sessionId, proof, vip_token: vipToken, platform });
-        const res = await fetch(`/api/chakima/verify-session?${q.toString()}`);
-        const data = await res.json();
-        if (!res.ok || !data.verified) {
-          throw new Error(data.error || 'Access verification failed.');
+        const mRes = await fetch('/chakima/vault-envelopes.json', { cache: 'no-cache' });
+        const manifest = await mRes.json();
+
+        let grant = null;
+        if (proof && sessionId.startsWith('cs_')) {
+          const unwrapped = await unwrapEnvelope(proof, manifest.envelopes, false);
+          if (unwrapped && unwrapped.k) {
+            grant = {
+              k: unwrapped.k,
+              grant: unwrapped.grant,
+              seed: `stripe:${sessionId}`,
+            };
+          }
         }
+
+        if (!grant) {
+          const saved = sessionStorage.getItem('chakima_unlocked_grant');
+          if (saved) {
+            grant = JSON.parse(saved);
+          }
+        }
+
+        if (!grant || !grant.k) {
+          throw new Error('No verified $20 Stripe receipt or Founder/VIP access key found.');
+        }
+
+        const rawKeyBytes = b64ToBytes(grant.k);
+        const payloadKey = await crypto.subtle.importKey('raw', rawKeyBytes, 'AES-GCM', false, ['decrypt']);
+
+        const h = (await sha256Hex(`TTL-LICENSE:${grant.seed}`)).toUpperCase();
+        const licenseKey = `CHAKIMA-${h.slice(0, 4)}-${h.slice(4, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}`;
 
         loadingBox.style.display = 'none';
         successBox.style.display = 'block';
-        if (data.grantLabel) {
-          document.getElementById('grant-pill').innerHTML =
-            `<span class="dot-green"></span> ${data.grantLabel.toUpperCase()} • ALL 5 PLATFORMS UNLOCKED`;
-        }
-        document.getElementById('license-key').textContent = data.licenseKey;
+        document.getElementById('grant-pill').innerHTML =
+          `<span class="dot-green"></span> ${grant.grant.toUpperCase()} • ALL 5 PLATFORMS UNLOCKED`;
+        document.getElementById('license-key').textContent = licenseKey;
+        document.getElementById('instant-app-link').href = `/chakima/app/?license=${encodeURIComponent(licenseKey)}`;
 
         document.getElementById('copy-key-btn').addEventListener('click', async () => {
-          await navigator.clipboard.writeText(data.licenseKey);
+          await navigator.clipboard.writeText(licenseKey);
           document.getElementById('copy-key-btn').textContent = 'COPIED ✓';
         });
 
-        document.getElementById('instant-app-link').href = data.instantWebAppUrl;
-
         const grid = document.getElementById('download-grid');
         grid.innerHTML = '';
-        const sorted = [...data.downloads].sort((a, b) => Number(b.recommended) - Number(a.recommended));
+        const sorted = [...manifest.platforms].sort(
+          (a, b) => Number(b.id === preferredPlatform) - Number(a.id === preferredPlatform)
+        );
 
         for (const dl of sorted) {
+          const isRec = dl.id === preferredPlatform;
           const card = document.createElement('div');
-          card.className = `glass-panel dl-card${dl.recommended ? ' recommended' : ''}`;
+          card.className = `glass-panel dl-card${isRec ? ' recommended' : ''}`;
           card.innerHTML = `
             <div>
-              ${dl.recommended ? '<span class="card-tag green" style="margin-bottom:0.5rem;display:inline-block;">MATCHED FOR YOUR DEVICE</span>' : ''}
+              ${isRec ? '<span class="card-tag green" style="margin-bottom:0.5rem;display:inline-block;">MATCHED FOR YOUR DEVICE</span>' : ''}
               <h3 style="font-family:'Space Grotesk',sans-serif;margin-bottom:0.3rem;">${dl.name}</h3>
               <p style="font-size:0.84rem;color:var(--muted);margin-bottom:0.55rem;">${dl.installNote}</p>
               <div style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--cyan);">
-                ${dl.filename} · ${fmtBytes(dl.sizeBytes)}
+                ${dl.filename} · ${fmtBytes(dl.sizeBytes)} (AES-256-GCM Protected)
               </div>
             </div>
-            <a class="${dl.recommended ? 'btn-primary' : 'btn-outline'}" href="${dl.downloadUrl}" download>
-              DOWNLOAD ${dl.shortName.toUpperCase()} PAYLOAD ↓
-            </a>
           `;
+          const dlBtn = document.createElement('button');
+          dlBtn.type = 'button';
+          dlBtn.className = isRec ? 'btn-primary' : 'btn-outline';
+          dlBtn.textContent = `DECRYPT & DOWNLOAD ${dl.shortName.toUpperCase()} ↓`;
+          dlBtn.addEventListener('click', () => decryptAndSave(dl, payloadKey, dlBtn));
+          card.appendChild(dlBtn);
           grid.appendChild(card);
         }
       } catch (err) {
@@ -164,7 +263,7 @@
       }
     }
 
-    verify();
+    initDelivery();
   </script>
 </body>
 </html>

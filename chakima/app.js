@@ -6,6 +6,7 @@ const PLATFORM_ICONS = {
   ios: '📱',
 };
 
+let vaultManifest = null;
 let platforms = [];
 let stripePaymentLink = 'https://buy.stripe.com/cNifZg91ldLb9TaaEv5EY03';
 let detectedPlatform = 'linux';
@@ -33,6 +34,47 @@ function formatBytes(bytes) {
     idx++;
   }
   return `${val.toFixed(idx >= 2 ? 1 : 0)} ${units[idx]}`;
+}
+
+function b64ToBytes(b64) {
+  const bin = atob(b64);
+  return Uint8Array.from(bin, (c) => c.charCodeAt(0));
+}
+
+async function unwrapEnvelope(secret, envelopes, uppercase = true) {
+  const clean = uppercase ? secret.trim().toUpperCase() : secret.trim();
+  const secretBytes = new TextEncoder().encode(clean);
+
+  // Find matching envelope via salted SHA-256 lookup tag first
+  let target = null;
+  for (const env of envelopes) {
+    const salt = b64ToBytes(env.salt);
+    const combined = new Uint8Array(salt.length + secretBytes.length);
+    combined.set(salt, 0);
+    combined.set(secretBytes, salt.length);
+    const digest = await crypto.subtle.digest('SHA-256', combined);
+    const tag = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 16);
+    if (tag === env.id) {
+      target = { env, salt };
+      break;
+    }
+  }
+  if (!target) return null;
+
+  const baseKey = await crypto.subtle.importKey('raw', secretBytes, 'PBKDF2', false, ['deriveKey']);
+  const kek = await crypto.subtle.deriveKey(
+    { name: 'PBKDF2', salt: target.salt, iterations: target.env.iter, hash: 'SHA-256' },
+    baseKey,
+    { name: 'AES-GCM', length: 256 },
+    false,
+    ['decrypt']
+  );
+
+  const blob = b64ToBytes(target.env.blob);
+  const iv = blob.slice(0, 12);
+  const ct = blob.slice(12);
+  const plainBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, kek, ct);
+  return JSON.parse(new TextDecoder().decode(plainBuf));
 }
 
 function renderPlatforms() {
@@ -92,15 +134,15 @@ async function initStore() {
   wireSpotlightCards();
 
   try {
-    const res = await fetch('/api/chakima/config');
-    const cfg = await res.json();
-    platforms = cfg.platforms || [];
-    if (cfg.stripePaymentLink) stripePaymentLink = cfg.stripePaymentLink;
+    const res = await fetch('/chakima/vault-envelopes.json', { cache: 'no-cache' });
+    vaultManifest = await res.json();
+    platforms = vaultManifest.platforms || [];
+    if (vaultManifest.stripePaymentLink) stripePaymentLink = vaultManifest.stripePaymentLink;
 
     const detectedSpec = platforms.find((p) => p.id === detectedPlatform);
     const pill = document.getElementById('detected-pill');
     if (pill && detectedSpec) {
-      pill.textContent = `● DETECTED ${detectedSpec.name.toUpperCase()} — DIRECT PAYLOAD READY (${detectedSpec.badge})`;
+      pill.textContent = `● DETECTED ${detectedSpec.name.toUpperCase()} — DIRECT ENCRYPTED PAYLOAD READY (${detectedSpec.badge})`;
     }
 
     renderPlatforms();
@@ -129,21 +171,31 @@ async function redeemVipCode() {
     if (status) status.textContent = 'Enter your Founder / VIP access code.';
     return;
   }
+  if (!vaultManifest?.envelopes) {
+    if (status) status.textContent = 'Vault manifest still loading — try again in a second.';
+    return;
+  }
+
   if (btn) btn.disabled = true;
-  if (status) status.textContent = 'Verifying sovereign access key...';
+  if (status) status.textContent = 'Unwrapping AES-256-GCM sovereign key...';
 
   try {
-    const res = await fetch('/api/chakima/redeem-code', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ code, platform: selectedPlatform }),
-    });
-    const data = await res.json();
-    if (!res.ok || !data.url) {
-      throw new Error(data.error || 'Invalid Founder / VIP access code.');
+    const unwrapped = await unwrapEnvelope(code, vaultManifest.envelopes, true);
+    if (!unwrapped || !unwrapped.k) {
+      throw new Error('Invalid Founder / VIP access code.');
     }
-    if (status) status.textContent = `✓ ${data.grant} accepted — unlocking all 5 platforms...`;
-    window.location.href = data.url;
+    sessionStorage.setItem(
+      'chakima_unlocked_grant',
+      JSON.stringify({
+        k: unwrapped.k,
+        grant: unwrapped.grant,
+        role: unwrapped.role,
+        seed: `vip:${unwrapped.role}:${code.trim().toUpperCase()}`,
+        platform: selectedPlatform,
+      })
+    );
+    if (status) status.textContent = `✓ ${unwrapped.grant} — unlocking all 5 platforms...`;
+    window.location.href = `/chakima/download.html?vip=1&platform=${encodeURIComponent(selectedPlatform)}`;
   } catch (err) {
     if (status) status.textContent = err instanceof Error ? err.message : 'Invalid code.';
     if (btn) btn.disabled = false;
