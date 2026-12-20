@@ -11,7 +11,7 @@
       "mime": "application/gzip",
       "installNote": "Extract and run ./start-chakima.sh (or --airgap). Works on Mint, Ubuntu, Debian, Arch, Fedora.",
       "encFile": "/chakima/payloads/CHAKIMA-1.0.0-Linux.tar.gz.enc",
-      "sizeBytes": 1108990
+      "sizeBytes": 1108991
     },
     {
       "id": "windows",
@@ -22,7 +22,7 @@
       "mime": "application/zip",
       "installNote": "Unzip anywhere on your own drive and double-click Launch-CHAKIMA.bat.",
       "encFile": "/chakima/payloads/CHAKIMA-1.0.0-Windows.zip.enc",
-      "sizeBytes": 1108197
+      "sizeBytes": 1108194
     },
     {
       "id": "macos",
@@ -33,7 +33,7 @@
       "mime": "application/zip",
       "installNote": "Unzip and run Launch-CHAKIMA.command — runs 100% locally with Apple Metal acceleration.",
       "encFile": "/chakima/payloads/CHAKIMA-1.0.0-macOS.zip.enc",
-      "sizeBytes": 1108218
+      "sizeBytes": 1108215
     },
     {
       "id": "android",
@@ -44,7 +44,7 @@
       "mime": "application/zip",
       "installNote": "Direct offline Android kit + instant Home-Screen PWA (no Google Play Store required).",
       "encFile": "/chakima/payloads/CHAKIMA-1.0.0-Android-Kit.zip.enc",
-      "sizeBytes": 1107791
+      "sizeBytes": 1107788
     },
     {
       "id": "ios",
@@ -55,51 +55,51 @@
       "mime": "application/zip",
       "installNote": "Open the Instant Offline App link in Safari -> Share -> Add to Home Screen (zero App Store needed).",
       "encFile": "/chakima/payloads/CHAKIMA-1.0.0-Apple-iOS-Kit.zip.enc",
-      "sizeBytes": 1107798
+      "sizeBytes": 1107795
     }
   ],
   "envelopes": [
     {
-      "id": "743941e57e855698",
-      "salt": "uk2FcyXCd2tU2JCkpdGSBw==",
+      "id": "c09025f89d417af7",
+      "salt": "LLSsMsLfY1UgPw4BNLOqBQ==",
       "iter": 150000,
-      "blob": "nTTBWqwTuoRwXSFg55ryrjmfSSLo0jBEpgwjhDGPHQiB8fkkgyHh5SMOpajYB/btbkl3GWRYcHfxfy9GAGNxoPOtYUZ3UXHAENY+mEuZYjZ9Q7FBnkBODipxGfYcytLrCsa/55VaSd7wADE8puZVhnRRqpWFt90DlxasZR6CATjFS+U76y4wvC4DXTgb2JuzcQ=="
+      "blob": "4o9GvwGNW9xO4tdio5mSjAUwUNUAKYm67Kfn4LwpafPeE2UIsYUQBvsb0a8oOjiqROuOUJmkYk7lg2Mk4YnXCAaQ+5QM5NXZC1d9hk6aY2JWGhGRd7eZS2pR2wYKq4jsJKF6NI0XlRTyOF1sqztYsuUr1nSfzE/5xFLzxRxVbTnULWaSplifp0i8haUMupER1g=="
     },
     {
-      "id": "00ccd6571d31ff6d",
-      "salt": "J1QBPQe6xULfVFpoWo4cQA==",
+      "id": "fea1a894f8700311",
+      "salt": "HAUuE8D4B80k89erzf9Aiw==",
       "iter": 150000,
-      "blob": "plzhJ4ylluotVUjZL1Jy9cS2DAPfcUDGod/S98P++6EZJXTxadvMiAjkQJaZQKzGntGac4yU+V4PXcPd97fxmqxgQn1A4Ojl/6Bm6tSn6/+wVnGhvXeZOKduK3uni12n1gNIX2Y4Pz8X/CRNgqVBKYkJnliAoQDGBSvm1F8gKGtvxwMIVmvBg1OWxRp879X2wb4="
+      "blob": "ZdzNcoxHgLzTdF2NwyuHPnW70bGbi4MSW4uoJWbTZMQJWc0t7tTtIorV7114PzM/ysty74Cmf6aWgnHDsgfCR36WoJtZEstumnVIHjyhoB0QlA+mFyRraVRwMygAFci9zHXuYZMAXQEgLGqMszVMDvfGO+XSAieoRyhV+ywAQHo6pP+pjZ6qaXWxQx1y8fubAhk="
     },
     {
-      "id": "6186afb33620e79c",
-      "salt": "DN3tjt+QuLxQts5ejRqTqw==",
+      "id": "8c3ede2458f79bd5",
+      "salt": "RhX67n12wZz8i5+JfDG4IA==",
       "iter": 150000,
-      "blob": "Sno/7v0ZGgpDO4XF+gQn1ujwroLXseNzeUYsoCg74ojX3i0s68PftcfTpmSnrXTWPCOHlWAtFaE8wRM7PE9aIe17zXSJNd955qsdgDYqCCB1YHa9QbLlwxmxRZCjAkzHHBTJDGuAzqCBZNennXtIb+ndgK2mbN/KqM/YVMDyetbhqbJnYKs0Df+NxPPjYp0CFXInvFY="
+      "blob": "ZQgZOEIqE1ENs44QTbO4kFhNw8hleZCPTamlm1SqPza4ClnmVgBLexrli1kJnatH/IezF7YtO45TalPGU8edfhvR1XJ62TfyWB3ZNYXFSkU3gjqP4W3aHml/lFuP0oJCYkSbVZyxbx1REhEun+A3mKpo9J8Tt6sZkZT7bFQrWtR+q9ILIB3zElNmWsfqQ/oX8UZS84o="
     },
     {
-      "id": "174dfd27cea9726a",
-      "salt": "lHFj1nD37hZZRqv5Hobijg==",
+      "id": "5d72855a2381bc0b",
+      "salt": "eABRgdyDg59baQJV97F0WQ==",
       "iter": 150000,
-      "blob": "mevEx41Q5WVLiYiJhfif9RZfz9nEECa0cpoHnO5Pq8hRJcRTMB9wEyOTbq2L428xQRZzdZOqSX9x1nAPFFwpxzhRUwxtX6zKuq9n99ExAhdLH55iED+rCMv9br4/IXqUxlJ2Lt27bZBV+lEfdA1UhG1YKvWhm6Fuma4XlALtNcDS32PYPKRcEnp+MfbB88IWiJfi"
+      "blob": "HNHa7Q+zyh8SQAUnWgX6QaCtJpXetXzBpUr9+9IrGzTYVKXFlirdVWMDxYyXhsfZjLGGdLSahKV7WlMNhwweVxmOi7u8HUcCe63buOmHUELOWOmNy2jAaVNmLuFlUe9xmYL103e0LV+p+xrd9RiMrgVOoCIDlINtSOybJaLdRBz1/teoIIODknDJh2DmCjO3xBLP"
     },
     {
-      "id": "ab4302299714307d",
-      "salt": "5BK3M2yAxYMcl7jjH0R2WA==",
+      "id": "db9a8ce312dde363",
+      "salt": "+q9Jc5AaoU0GzIvgxFVGBQ==",
       "iter": 150000,
-      "blob": "ZgKL3Q/BU5PxdqL1H8DNPqiNs9IIPOFt2VQduQ3mQY8pmsgzwXtJDjzkr3hN4hZbgYQgcBYDvMuPbpfx6S5ROZRfNDNZ2FaY9ILDE761mmu+iBiej8biM+fRvYd9xFNKpaSM1wBFCM8LWg9QEOcEAfN4H3cRYWV55lZeVvbasHv2FXwb7kUudkoG4FJKpSaF1A=="
+      "blob": "OHjGdH4Euuf7I1dT2akY+Clq9nyJKzyte7T/NlIHrwmsc4ZMgtTerJsc60IBtOCZj9OhQTo5p5rSlvUH4e0gYGQYEUqMZb2pYQFUIqDrkMqyB87r5ljOUVeQ7AHCSbpWpWKDPJwKt3IkAHS0Husr55bFL5qcqkrVLtZmaeSROfNxb21RCVa2akpMZPK7mfvZ0Q=="
     },
     {
-      "id": "55d7851bed93cb94",
-      "salt": "sDN7pFX9neQA0U8QXUuHtg==",
+      "id": "9c19ad6a839d428d",
+      "salt": "7lfsLmQSN+xQrhNHxWswFw==",
       "iter": 150000,
-      "blob": "5s7WpT4Z+EQd925mfZ+PFk3Dl/coAMSvc1GmLypsZG2lRy6sZSdGD7+b1G187ePCq8wcYXPOHdbLy+N7ihxe4npz/jhkMBya3YMQ3Q99jL1jbPAElNDfgg8XWuwSwA6jaslgQV0nh2WNlfo3M/Tiz48j+gMQxzIdGnWn7NGG9yvlgRmrLXGU4bzx12FVt1xTyulI"
+      "blob": "+FXguk1SqplJ0/zaq/WDqG1rx9gLM5Mr3buckXG6nGhQlZOhKaf+XBirkM8i3rX1gW0C7/4NP2zoKeU+lri0ifbkdZS0iK0+eYWNHCpiOuVvhxuegWrUUO8ghCm3bLFB/72iNJDaozE/vkKMY548JYQ12FGZjiZUcogFP7OcQWgCLiKFAjDOsPPnh0W8LHHbxzFA"
     },
     {
-      "id": "30f2c9aa837d7a9a",
-      "salt": "1ji+cXtf87ogKfLbxXMY3w==",
+      "id": "aa46021eff8d6dad",
+      "salt": "byz645j4dk8st6+Ju/6BGQ==",
       "iter": 150000,
-      "blob": "rZPjjwBYw5+sCffOmRmn3nDO5ieDmKI+uG4IY6lCMhSZNnEopy87IoW1/V3khrawRqRUFi+froH84KkLJ5evEHr7LDLKJn+pxmM9WGLfo7/DTAF4UeVFEQzQw3dZn3qqBvf1o3lVNWtq9zDyumiTfTR9sC0kSci7ZUvHKPCnyL2y4/Cek2UbgvjWoNtFHs1pnuSZ"
+      "blob": "7ma9zn8XTI7OS3jns5eP2rAV5Z1dzW3LFtGNwO2VvbZi9VESMd2es3Cjew6X1feUZHQ8lx+thuBYHGtUHFnHQ6mIZ0odxNCI1raiMh2Hbnne4edugxgYKvqy4nSb4dpFceVzjFGZ84dxkVZw0otm+yLPe6n/1vutu7FNnVX9qXOwrdE3NHehBmZao1d0EMUCrIwM"
     }
   ]
 }

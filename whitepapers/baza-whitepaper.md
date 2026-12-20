@@ -91,7 +91,7 @@ Every capability listed below is implemented in code and verified by **automated
 - **Anti-Bypass Hardening:** Unwraps IPv4-mapped IPv6 (`::ffff:x.x.x.x`), blocks URL `@` userinfo spoofing, blocks cloud IMDS (`169.254.169.254`), blocks broad internet wildcards (`0.0.0.0/0`, `*.com`), blocks restricted TLDs (`.gov`/`.mil`) by default, and re-validates DNS-resolved IPs before opening sockets.
 
 ### Layer 3 — Buyer Watermarking & Black-Box Audit (`baza/audit/`)
-- **Dual-Layer Watermarking:** Visible provenance header + zero-width Unicode forensic watermark inside text/Markdown reports + structured `_baza_provenance` JSON block.
+- **Dual-Layer Watermarking:** Visible provenance header + steganographic forensic watermark inside text/Markdown reports + structured `_baza_provenance` JSON block.
 - **Tamper-Proof Hash Chain:** Append-only, `fsync`-flushed `.baza-audit.jsonl` where every entry links via SHA-256 to `prev_hash`. Editing 1 character, deleting a line, swapping lines, or appending forged entries breaks verification (`baza verify-audit`) at the exact tampered line number.
 
 ### Layer 4 — Mandatory Gatekeeper & Authorized Modules (`baza/modules/`)

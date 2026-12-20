@@ -1,7 +1,7 @@
 {
   "name": "CHAKIMA (חכימא) — Private Offline AI",
   "short_name": "CHAKIMA",
-  "description": "100% air-gap capable offline AI counselor with AES-256-GCM encrypted local vault by ThreatTracker Labs.",
+  "description": "100% air-gap capable local desktop assistant with AES-256-GCM encrypted local vault by ThreatTracker Labs.",
   "start_url": "/chakima/app/",
   "scope": "/chakima/app/",
   "display": "standalone",

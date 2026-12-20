@@ -258,7 +258,7 @@
       <label class="field-label">Honorific (Optional)</label>
       <input class="field" id="cfg-honorific" placeholder="Sir, Madam, Mx., Captain, Boss, or blank" />
 
-      <label class="field-label">Counselor Name</label>
+      <label class="field-label">Assistant Name</label>
       <input class="field" id="cfg-assistant" value="CHAKIMA" />
 
       <label style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:#c7d8f2;margin-top:4px;cursor:pointer;">
@@ -368,7 +368,7 @@
       document.getElementById('orb-state-text').textContent = 'THINKING';
 
       const sys = [
-        `You are ${state.assistant} (חכימא), a private offline AI counselor by ThreatTracker Labs.`,
+        `You are ${state.assistant} (חכימא), a private local desktop assistant by ThreatTracker Labs.`,
         `You are speaking with ${state.name}. Respect their pronouns: ${state.pronouns}.`,
         state.honorific ? `Address them as "${state.honorific}" when natural.` : '',
         state.naturalVoice !== false
