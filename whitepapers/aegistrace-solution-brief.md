@@ -1,7 +1,7 @@
 # AegisTrace — Executive Solution Brief (1-Page Datasheet)
 
 **Multi-Agent Account Takeover (ATO) Defense & 91.1% LLM Token-Savings Engine**  
-**ThreatTracker Labs LLC** | United States | https://threattrackerlabs.com/aegistrace.html
+**ThreatTracker Labs** | United States | https://threattrackerlabs.com/aegistrace.html
 
 ---
 

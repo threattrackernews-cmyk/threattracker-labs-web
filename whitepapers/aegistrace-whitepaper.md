@@ -1,7 +1,7 @@
 # AegisTrace — Technical Whitepaper & Plain-English Buyer Guide
 
 **Product Category:** Multi-Agent AI Fraud Defense & Token-Efficiency Orchestrator  
-**Vendor:** ThreatTracker Labs LLC — United States  
+**Vendor:** ThreatTracker Labs — United States  
 **Website:** https://threattrackerlabs.com/aegistrace.html  
 **Verified Benchmark:** *12/12 Account Takeover Attacks Caught Early | 91.1% LLM Token Cost Reduction*
 

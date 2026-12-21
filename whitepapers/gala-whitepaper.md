@@ -1,7 +1,7 @@
 # ThreatTracker GALA גְּלָא v2.0 / v3.0 — Technical Whitepaper & Plain-English Buyer Guide
 
 **Product Category:** Air-Gapped Defensive DFIR, Memory Radar & AppSec Appliance  
-**Vendor:** ThreatTracker Labs LLC — United States  
+**Vendor:** ThreatTracker Labs — United States  
 **Storefront:** https://threat-tracker.org  |  **R&D Studio:** https://threattrackerlabs.com  
 **Core Ethos:** *100% Offline, Zero Cloud Telemetry, Zero Secret Backdoors*
 

@@ -1,7 +1,7 @@
 # ThreatTracker BAZA בְּזַע — Technical Whitepaper & Plain-English Buyer Guide
 
 **Version:** 0.1.0  
-**Vendor:** ThreatTracker Labs LLC — United States  
+**Vendor:** ThreatTracker Labs — United States  
 **Website:** https://threattrackerlabs.com  
 **Product Category:** Authorized Offensive Security & Red-Team Validation Suite (B2B Only)  
 **Core Ethos:** *Trust AND Verify — Zero Secret Backdoors, Defense-First Supremacy*
@@ -112,7 +112,7 @@ No module can physically execute without passing **Rule #9 GALA Registry -> Step
 
 ## 5. Trust AND Verify — Our Public Commitment
 
-ThreatTracker Labs LLC operates on two non-negotiable engineering vows:
+ThreatTracker Labs operates on two non-negotiable engineering vows:
 1. **Zero Secret Backdoors:** We will never plant hidden remote access, covert kill-switches, or undocumented "side doors" in any customer build.
 2. **Defense-First Supremacy:** Every offensive validation module in **ThreatTracker BAZA** is engineered alongside — and *after* — its corresponding detection signature in **ThreatTracker GALA**, ensuring defenders always hold the architectural advantage transparently and ethically.
 
@@ -123,4 +123,4 @@ ThreatTracker Labs LLC operates on two non-negotiable engineering vows:
 - **Availability:** Authorized B2B Organizations Only (Security Consultancies, Enterprise Internal Red/Purple Teams, MSPs/MSSPs, Government/Critical Infrastructure Contractors with verified LOA).
 - **Billing Rail:** Traceable B2B ACH, Wire, or Business Check Invoice (never self-serve credit card / Stripe).
 - **Supported Platforms:** Ubuntu, Debian, Kali Linux (physical laptops, workstations, and virtual machines; full offline/air-gap operation supported).
-- **Request B2B Vetting & Evaluation:** Visit **https://threattrackerlabs.com** or contact **ThreatTracker Labs LLC** from your verified corporate email domain.
+- **Request B2B Vetting & Evaluation:** Visit **https://threattrackerlabs.com** or contact **ThreatTracker Labs** from your verified corporate email domain.

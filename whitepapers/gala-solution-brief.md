@@ -1,7 +1,7 @@
 # ThreatTracker GALA גְּלָא v2.0 — Executive Solution Brief (1-Page Datasheet)
 
 **Air-Gapped Linux DFIR, Memory Radar & AppSec Appliance**  
-**ThreatTracker Labs LLC** | United States | Storefront: https://threat-tracker.org | R&D: https://threattrackerlabs.com
+**ThreatTracker Labs** | United States | Storefront: https://threat-tracker.org | R&D: https://threattrackerlabs.com
 
 ---
 
